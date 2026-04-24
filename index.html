@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AWS CloudOps Associate — Exam Cheatsheet</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="dark">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">☁️ <span>AWS CloudOps</span> Cheatsheet</div>
+      <div class="header-right">
+        <div class="search-wrap">
+          <input type="text" id="globalSearch" placeholder="🔍  Search services, keywords…" autocomplete="off"/>
+          <div id="searchResults" class="search-dropdown hidden"></div>
+        </div>
+        <button id="themeToggle" title="Toggle theme">🌙</button>
+      </div>
+    </div>
+    <div class="exam-banner">
+      <span>☁️ AWS CloudOps Associate — <strong>Exam Study Guide</strong></span>
+    </div>
+  </header>
+
+  <!-- NAV TABS -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="overview">📊 Overview</button>
+    <button class="tab-btn" data-tab="monitoring">👁 Monitoring</button>
+    <button class="tab-btn" data-tab="reliability">🔁 Reliability</button>
+    <button class="tab-btn" data-tab="deployment">🚀 Deployment</button>
+    <button class="tab-btn" data-tab="security">🔒 Security</button>
+    <button class="tab-btn" data-tab="networking">🌐 Networking</button>
+    <button class="tab-btn" data-tab="cost">💰 Cost</button>
+    <button class="tab-btn" data-tab="services">🗂 All Services</button>
+    <button class="tab-btn" data-tab="scenarios">🎯 Scenarios</button>
+    <button class="tab-btn" data-tab="quiz">🧠 Quiz</button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- ===== OVERVIEW TAB ===== -->
+    <section id="tab-overview" class="tab-content active">
+      <h2>Exam Domains & Weights</h2>
+      <div class="domain-grid">
+        <div class="domain-card" style="--accent:#4fc3f7">
+          <div class="domain-pct">20%</div>
+          <div class="domain-name">Monitoring, Logging & Remediation</div>
+          <div class="domain-bar"><div style="width:20%"></div></div>
+        </div>
+        <div class="domain-card" style="--accent:#81c784">
+          <div class="domain-pct">16%</div>
+          <div class="domain-name">Reliability & Business Continuity</div>
+          <div class="domain-bar"><div style="width:16%"></div></div>
+        </div>
+        <div class="domain-card" style="--accent:#ffb74d">
+          <div class="domain-pct">18%</div>
+          <div class="domain-name">Deployment, Provisioning & Automation</div>
+          <div class="domain-bar"><div style="width:18%"></div></div>
+        </div>
+        <div class="domain-card" style="--accent:#f06292">
+          <div class="domain-pct">16%</div>
+          <div class="domain-name">Security & Compliance</div>
+          <div class="domain-bar"><div style="width:16%"></div></div>
+        </div>
+        <div class="domain-card" style="--accent:#ce93d8">
+          <div class="domain-pct">18%</div>
+          <div class="domain-name">Networking & Content Delivery</div>
+          <div class="domain-bar"><div style="width:18%"></div></div>
+        </div>
+        <div class="domain-card" style="--accent:#80cbc4">
+          <div class="domain-pct">12%</div>
+          <div class="domain-name">Cost & Performance Optimization</div>
+          <div class="domain-bar"><div style="width:12%"></div></div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:2rem">⚡ Last-Minute Exam Tips</h2>
+      <div class="tips-grid">
+        <div class="tip-card">📖 Read <strong>ALL</strong> answer choices before picking</div>
+        <div class="tip-card">❌ Eliminate 2 obviously wrong answers first</div>
+        <div class="tip-card">💸 "Most cost-effective + HA" = usually right combo</div>
+        <div class="tip-card">☁️ Serverless options preferred over managing servers</div>
+        <div class="tip-card">🛠 Managed services = less operational overhead</div>
+        <div class="tip-card">🎯 Pick the more specific/purpose-built service</div>
+        <div class="tip-card">📈 Multi-AZ ≠ performance (only HA/failover)</div>
+        <div class="tip-card">🔐 At rest = KMS · In transit = TLS/SSL</div>
+        <div class="tip-card">📋 Compliance = Config, Security Hub, Audit Manager</div>
+        <div class="tip-card">💰 Cost optimization = Trusted Advisor, Compute Optimizer</div>
+      </div>
+
+      <h2 style="margin-top:2rem">🧠 Key Mnemonics</h2>
+      <div class="mnemonic-grid">
+        <div class="mnemonic-card"><span class="badge blue">CloudTrail vs CloudWatch</span><p><strong>Trail</strong> = <u>T</u>rack API calls &nbsp;|&nbsp; <strong>Watch</strong> = <u>W</u>atch performance metrics</p></div>
+        <div class="mnemonic-card"><span class="badge green">SQS vs SNS</span><p><strong>SQS</strong> = Queue (one consumer pulls) &nbsp;|&nbsp; <strong>SNS</strong> = Notify (push to many)</p></div>
+        <div class="mnemonic-card"><span class="badge pink">NACLs vs Security Groups</span><p><strong>NACLs</strong> = Not stateful, Network level &nbsp;|&nbsp; <strong>SG</strong> = Stateful, instance level</p></div>
+        <div class="mnemonic-card"><span class="badge orange">Multi-AZ vs Read Replica</span><p><strong>Multi-AZ</strong> = Makes HA (sync) &nbsp;|&nbsp; <strong>Read Replica</strong> = Reads faster (async)</p></div>
+        <div class="mnemonic-card"><span class="badge purple">Direct Connect vs VPN</span><p><strong>Direct</strong> = Dedicated line (no internet) &nbsp;|&nbsp; <strong>VPN</strong> = Virtual (over internet)</p></div>
+        <div class="mnemonic-card"><span class="badge teal">ALB vs NLB</span><p><strong>ALB</strong> = App layer (Layer 7) &nbsp;|&nbsp; <strong>NLB</strong> = Network layer (Layer 4)</p></div>
+      </div>
+    </section>
+
+    <!-- ===== MONITORING TAB ===== -->
+    <section id="tab-monitoring" class="tab-content">
+      <h2>👁 Domain 1 — Monitoring, Logging & Remediation (20%)</h2>
+
+      <div class="service-section">
+        <div class="service-header cw-blue">
+          <h3>Amazon CloudWatch</h3>
+          <span class="service-hook">🎯 "The Control Centre"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Feature</th><th>What it does</th><th>Memory Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Metrics</strong></td><td>Collects performance data (CPU, network, etc.)</td><td>📊 The Scorecard</td></tr>
+              <tr><td><strong>Alarms</strong></td><td>Triggers actions when metrics breach thresholds</td><td>🔔 The Tripwire</td></tr>
+              <tr><td><strong>Logs</strong></td><td>Stores log data from apps/services</td><td>📓 The Diary</td></tr>
+              <tr><td><strong>Log Insights</strong></td><td>Query logs with SQL-like syntax</td><td>🔎 Google for your logs</td></tr>
+              <tr><td><strong>Dashboards</strong></td><td>Visual display of metrics</td><td>🖥 The Control Panel</td></tr>
+              <tr><td><strong>EventBridge</strong></td><td>React to state changes in AWS</td><td>⚡ The Dispatcher</td></tr>
+              <tr><td><strong>Agent</strong></td><td>Installs on EC2 for OS-level metrics (memory/disk)</td><td>🕵️ Reporter on the ground</td></tr>
+            </tbody>
+          </table>
+          <div class="callout blue">
+            <strong>💡 Key Facts:</strong>
+            <ul>
+              <li>Default EC2 metrics: CPU, Network, Disk I/O — <strong>NOT memory/disk usage</strong> (need CW Agent)</li>
+              <li>Standard monitoring = <strong>5 min</strong> · Detailed monitoring = <strong>1 min</strong> (extra cost)</li>
+              <li>Alarm states: <code>OK</code> · <code>ALARM</code> · <code>INSUFFICIENT_DATA</code></li>
+              <li>Logs retention: configurable (1 day → never expire)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header trail-orange">
+          <h3>AWS CloudTrail</h3>
+          <span class="service-hook">🎯 "The Security Camera"</span>
+        </div>
+        <div class="service-body">
+          <ul>
+            <li>Records <strong>API calls</strong> made in your account (who, what, when, where)</li>
+            <li>Stores logs in <strong>S3</strong></li>
+            <li><strong>Management events</strong> = default ON · <strong>Data events</strong> = must enable</li>
+            <li><strong>Insights</strong> = detects unusual API activity</li>
+            <li>Multi-region trail = best practice</li>
+          </ul>
+          <div class="callout orange"><strong>💡 CloudWatch = performance &nbsp;|&nbsp; CloudTrail = who did what</strong></div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header config-green">
+          <h3>AWS Config</h3>
+          <span class="service-hook">🎯 "The Inspector / Compliance Checker"</span>
+        </div>
+        <div class="service-body">
+          <ul>
+            <li>Tracks <strong>configuration changes</strong> over time</li>
+            <li><strong>Config Rules</strong> = checks compliance (managed or custom Lambda)</li>
+            <li><strong>Remediation Actions</strong> = auto-fix non-compliant resources (SSM Automation)</li>
+            <li>Saves history + snapshots to <strong>S3</strong></li>
+            <li><strong>Conformance Packs</strong> = bundle of Config rules for compliance frameworks</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header ssm-purple">
+          <h3>AWS Systems Manager (SSM)</h3>
+          <span class="service-hook">🎯 "The Ops Swiss Army Knife"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Feature</th><th>Purpose</th><th>Memory Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Session Manager</strong></td><td>SSH into EC2 without keypairs/port 22</td><td>🚪 No key needed</td></tr>
+              <tr><td><strong>Patch Manager</strong></td><td>Auto-patch EC2 OS</td><td>🧹 The Janitor</td></tr>
+              <tr><td><strong>Parameter Store</strong></td><td>Store config/secrets as key-value (free)</td><td>🗝 Config vault</td></tr>
+              <tr><td><strong>Run Command</strong></td><td>Run scripts on EC2 at scale</td><td>📡 Remote control</td></tr>
+              <tr><td><strong>Inventory</strong></td><td>Collect software/config data from EC2</td><td>📦 Stock-take</td></tr>
+              <tr><td><strong>State Manager</strong></td><td>Keep EC2 in desired state</td><td>👮 The Enforcer</td></tr>
+              <tr><td><strong>OpsCenter</strong></td><td>Centralize operational issues</td><td>🖥 IT Help Desk</td></tr>
+              <tr><td><strong>Automation</strong></td><td>Automate operational runbooks</td><td>🤖 Runbook Robot</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RELIABILITY TAB ===== -->
+    <section id="tab-reliability" class="tab-content">
+      <h2>🔁 Domain 2 — Reliability & Business Continuity (16%)</h2>
+
+      <div class="service-section">
+        <div class="service-header cw-blue">
+          <h3>EC2 Auto Scaling</h3>
+          <span class="service-hook">🎯 "Elastic workforce"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Scaling Policy</th><th>Description</th><th>Best For</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Simple</strong></td><td>Single threshold → action</td><td>Basic use</td></tr>
+              <tr><td><strong>Step</strong></td><td>Multiple thresholds, different actions</td><td>Variable load</td></tr>
+              <tr><td><strong>Target Tracking</strong></td><td>Maintain a target metric (e.g. 50% CPU)</td><td>⭐ BEST / Most used</td></tr>
+              <tr><td><strong>Scheduled</strong></td><td>Scale at specific times</td><td>Predictable load</td></tr>
+              <tr><td><strong>Predictive</strong></td><td>ML-based future scaling</td><td>Recurring patterns</td></tr>
+            </tbody>
+          </table>
+          <div class="callout blue">
+            <ul>
+              <li><strong>Cooldown period</strong> = pause between scaling actions (default <strong>300s</strong>)</li>
+              <li><strong>Lifecycle hooks</strong> = pause before launch/terminate for custom action</li>
+              <li><strong>Health checks</strong> = EC2 (default) or ELB</li>
+              <li>Launch Template (preferred) vs Launch Configuration (legacy)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header trail-orange">
+          <h3>Elastic Load Balancing (ELB)</h3>
+          <span class="service-hook">🎯 "Traffic cop"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Type</th><th>Use Case</th><th>Layer</th><th>Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ALB</strong></td><td>HTTP/HTTPS, path routing, microservices</td><td>Layer 7</td><td>🧠 Smart Router</td></tr>
+              <tr><td><strong>NLB</strong></td><td>TCP/UDP, ultra-low latency, static IP</td><td>Layer 4</td><td>⚡ Speed Demon</td></tr>
+              <tr><td><strong>GLB</strong></td><td>3rd party security appliances (firewalls/IDS)</td><td>Layer 3</td><td>🛡 Security Checkpoint</td></tr>
+              <tr><td><strong>CLB</strong></td><td>Legacy only</td><td>Both</td><td>👴 Grandpa LB</td></tr>
+            </tbody>
+          </table>
+          <div class="callout orange">
+            <ul>
+              <li><strong>Connection Draining</strong> (CLB) / <strong>Deregistration Delay</strong> (ALB/NLB) = waits for in-flight requests</li>
+              <li><strong>Sticky Sessions</strong> = same user → same instance (cookies)</li>
+              <li><strong>Cross-zone load balancing</strong> = distribute across ALL AZs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header config-green">
+          <h3>RDS High Availability & Backups</h3>
+          <span class="service-hook">🎯 "Database safety net"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Feature</th><th>What it does</th><th>Remember</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Multi-AZ</strong></td><td>Sync standby in another AZ, auto-failover</td><td>🔥 Hot Standby</td></tr>
+              <tr><td><strong>Read Replicas</strong></td><td>Async copies for read scaling (up to 5)</td><td>📖 Read-only clones</td></tr>
+              <tr><td><strong>Automated Backups</strong></td><td>Daily snapshot + transaction logs, 1–35 days</td><td>🤖 Auto insurance</td></tr>
+              <tr><td><strong>Manual Snapshots</strong></td><td>Persist until you delete them</td><td>📸 Manual insurance</td></tr>
+              <tr><td><strong>Point-in-Time Restore</strong></td><td>Restore to any second within retention</td><td>⏱ Time machine</td></tr>
+            </tbody>
+          </table>
+          <div class="callout green"><strong>💡 Multi-AZ = HA, NOT performance &nbsp;|&nbsp; Read Replicas = performance, NOT HA (by default)</strong></div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header ssm-purple">
+          <h3>S3 Storage Classes</h3>
+          <span class="service-hook">🎯 "Pick your temperature"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Class</th><th>Use Case</th><th>Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>S3 Standard</strong></td><td>Frequent access</td><td>🔥 Hot data</td></tr>
+              <tr><td><strong>S3-IA</strong></td><td>Infrequent, rapid access</td><td>❄️ Cool data</td></tr>
+              <tr><td><strong>S3 One Zone-IA</strong></td><td>Non-critical, infrequent</td><td>💸 Cheap cool data</td></tr>
+              <tr><td><strong>S3 Glacier Instant</strong></td><td>Archive, ms retrieval</td><td>🧊 Cold but fast</td></tr>
+              <tr><td><strong>S3 Glacier Flexible</strong></td><td>Archive, mins–hours retrieval</td><td>🏔 Cold storage</td></tr>
+              <tr><td><strong>S3 Glacier Deep Archive</strong></td><td>Cheapest, 12hr retrieval</td><td>🕳 Frozen vault</td></tr>
+              <tr><td><strong>S3 Intelligent-Tiering</strong></td><td>Unknown access patterns</td><td>🤖 Smart auto-sorter</td></tr>
+            </tbody>
+          </table>
+          <div class="callout blue">
+            <ul>
+              <li>Durability: <strong>11 9s (99.999999999%)</strong> — all storage classes</li>
+              <li><strong>Versioning</strong> = keeps all versions, protects from delete</li>
+              <li><strong>MFA Delete</strong> = extra protection on versioned buckets</li>
+              <li><strong>Replication</strong> = CRR (cross-region) / SRR (same-region) — requires versioning ON</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DEPLOYMENT TAB ===== -->
+    <section id="tab-deployment" class="tab-content">
+      <h2>🚀 Domain 3 — Deployment, Provisioning & Automation (18%)</h2>
+
+      <div class="service-section">
+        <div class="service-header cw-blue">
+          <h3>AWS CloudFormation</h3>
+          <span class="service-hook">🎯 "AWS Blueprint Maker (IaC)"</span>
+        </div>
+        <div class="service-body">
+          <div class="two-col">
+            <div>
+              <p><strong>Template → Stack → Resources</strong></p>
+              <p>Key sections:</p>
+              <ul>
+                <li><code>Parameters</code> — user inputs</li>
+                <li><code>Mappings</code> — lookup tables</li>
+                <li><code>Conditions</code> — if/else logic</li>
+                <li><code>Resources</code> — <strong>required!</strong></li>
+                <li><code>Outputs</code> — export values</li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Key features:</strong></p>
+              <ul>
+                <li><strong>Change Sets</strong> = preview changes before applying</li>
+                <li><strong>Stack Policies</strong> = protect resources from updates</li>
+                <li><strong>Drift Detection</strong> = find manual changes outside CFN</li>
+                <li><strong>StackSets</strong> = deploy across multiple accounts/regions</li>
+                <li><strong>Rollback</strong> = automatic on failure</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header trail-orange">
+          <h3>AWS Elastic Beanstalk</h3>
+          <span class="service-hook">🎯 "PaaS for devs — no infra management"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Deployment Policy</th><th>Downtime?</th><th>Cost</th><th>Speed</th></tr></thead>
+            <tbody>
+              <tr><td><strong>All at once</strong></td><td>❌ Yes</td><td>💚 Cheapest</td><td>⚡ Fastest</td></tr>
+              <tr><td><strong>Rolling</strong></td><td>⚠️ Partial</td><td>💚 Low</td><td>🐢 Slower</td></tr>
+              <tr><td><strong>Rolling + additional batch</strong></td><td>✅ None</td><td>🟡 Medium</td><td>🐢 Slower</td></tr>
+              <tr><td><strong>Immutable</strong></td><td>✅ None</td><td>🔴 High</td><td>🐢 Slowest</td></tr>
+              <tr><td><strong>Blue/Green</strong></td><td>✅ None</td><td>🔴 High</td><td>⚡ Fast swap</td></tr>
+            </tbody>
+          </table>
+          <div class="callout orange">Beanstalk itself is <strong>free</strong> — you only pay for underlying resources (EC2, RDS, etc.)</div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header config-green">
+          <h3>AWS CodeDeploy</h3>
+          <span class="service-hook">🎯 "Automated code deployment"</span>
+        </div>
+        <div class="service-body">
+          <div class="two-col">
+            <div>
+              <ul>
+                <li>Deploys to: EC2, Lambda, ECS, on-prem</li>
+                <li><strong>In-place</strong> = update existing instances</li>
+                <li><strong>Blue/Green</strong> = new instances, swap traffic</li>
+                <li>Config file: <code>appspec.yml</code></li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Lifecycle Hooks (in order):</strong></p>
+              <ol>
+                <li>BeforeInstall</li>
+                <li>AfterInstall</li>
+                <li>ApplicationStart</li>
+                <li>ValidateService</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header ssm-purple">
+          <h3>EC2 Key Concepts</h3>
+          <span class="service-hook">🎯 "Virtual machine fundamentals"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Concept</th><th>Description</th><th>Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>AMI</strong></td><td>Snapshot of EC2 config (OS + software)</td><td>🖼 EC2 Blueprint</td></tr>
+              <tr><td><strong>User Data</strong></td><td>Bootstrap scripts run at launch</td><td>📝 Startup Script</td></tr>
+              <tr><td><strong>Instance Metadata</strong></td><td>Info about running instance at <code>169.254.169.254</code></td><td>🪞 Self-mirror</td></tr>
+              <tr><td><strong>Cluster PG</strong></td><td>Same rack, low latency, high bandwidth → HPC</td><td>⚡ Speed cluster</td></tr>
+              <tr><td><strong>Spread PG</strong></td><td>Different hardware, max 7/AZ → critical instances</td><td>🛡 Spread risk</td></tr>
+              <tr><td><strong>Partition PG</strong></td><td>Isolated partitions → HDFS/Cassandra/Kafka</td><td>🗂 Big Data PG</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECURITY TAB ===== -->
+    <section id="tab-security" class="tab-content">
+      <h2>🔒 Domain 4 — Security & Compliance (16%)</h2>
+
+      <div class="service-section">
+        <div class="service-header cw-blue">
+          <h3>IAM — Identity & Access Management</h3>
+          <span class="service-hook">🎯 "The bouncer + keys"</span>
+        </div>
+        <div class="service-body">
+          <div class="two-col">
+            <div>
+              <p><strong>Core Concepts:</strong></p>
+              <ul>
+                <li><strong>Users</strong> = individual people</li>
+                <li><strong>Groups</strong> = collection of users</li>
+                <li><strong>Roles</strong> = assumed by services/users temporarily</li>
+                <li><strong>Policies</strong> = JSON permission documents</li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Policy Types:</strong></p>
+              <ul>
+                <li><strong>Managed</strong> (AWS or Customer) vs <strong>Inline</strong></li>
+                <li><strong>Identity-based</strong> vs <strong>Resource-based</strong></li>
+                <li><strong>Permission Boundaries</strong> = max permissions cap</li>
+                <li><strong>SCP</strong> = max permissions for whole AWS Org</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout blue">
+            <strong>Policy Evaluation Order:</strong>
+            <code>Explicit DENY &gt; Explicit ALLOW &gt; Implicit DENY</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header trail-orange">
+          <h3>Secrets Manager vs SSM Parameter Store</h3>
+          <span class="service-hook">🎯 "Where to store secrets"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Feature</th><th>Secrets Manager</th><th>Parameter Store</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cost</strong></td><td>💰 Paid</td><td>💚 Free (standard)</td></tr>
+              <tr><td><strong>Auto-rotation</strong></td><td>✅ Built-in</td><td>❌ Manual</td></tr>
+              <tr><td><strong>Use case</strong></td><td>DB passwords, API keys</td><td>Config values, flags</td></tr>
+              <tr><td><strong>Encryption</strong></td><td>KMS always</td><td>Optional KMS</td></tr>
+            </tbody>
+          </table>
+          <div class="callout orange"><strong>💡 Auto-rotation needed? → Secrets Manager. Just storing config? → Parameter Store.</strong></div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header config-green">
+          <h3>Security Services Quick Reference</h3>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Service</th><th>What it does</th><th>Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>KMS</strong></td><td>Manage encryption keys. Envelope encryption.</td><td>🗝 The Keymaster</td></tr>
+              <tr><td><strong>WAF</strong></td><td>Block SQL injection, XSS, HTTP exploits</td><td>🧱 Web firewall</td></tr>
+              <tr><td><strong>Shield Standard</strong></td><td>DDoS protection (free, automatic)</td><td>🛡 Basic armor</td></tr>
+              <tr><td><strong>Shield Advanced</strong></td><td>Advanced DDoS + 24/7 support (paid)</td><td>⚔️ Full armor</td></tr>
+              <tr><td><strong>GuardDuty</strong></td><td>ML-based threat detection (CloudTrail + VPC Flow + DNS)</td><td>🕵️ AI detective</td></tr>
+              <tr><td><strong>Inspector</strong></td><td>Vulnerability scanning: EC2, ECR, Lambda</td><td>🔬 Security scanner</td></tr>
+              <tr><td><strong>Macie</strong></td><td>Find PII/sensitive data in S3 using ML</td><td>👀 S3 Privacy Guard</td></tr>
+              <tr><td><strong>Security Hub</strong></td><td>Central dashboard: GuardDuty + Inspector + Macie + Config findings</td><td>🏢 Security HQ</td></tr>
+            </tbody>
+          </table>
+          <div class="callout blue">
+            <strong>WAF attaches to:</strong> ALB · CloudFront · API Gateway · AppSync
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NETWORKING TAB ===== -->
+    <section id="tab-networking" class="tab-content">
+      <h2>🌐 Domain 5 — Networking & Content Delivery (18%)</h2>
+
+      <div class="service-section">
+        <div class="service-header cw-blue">
+          <h3>VPC Core Concepts</h3>
+          <span class="service-hook">🎯 "Your private datacenter in AWS"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Component</th><th>What it does</th><th>Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>IGW</strong></td><td>Allows internet access for public subnets</td><td>🌍 Internet door</td></tr>
+              <tr><td><strong>NAT Gateway</strong></td><td>Private subnets → internet (outbound only). Managed, AZ-specific.</td><td>📤 One-way exit</td></tr>
+              <tr><td><strong>Route Tables</strong></td><td>Direct traffic within VPC</td><td>🗺 Traffic map</td></tr>
+              <tr><td><strong>VPC Peering</strong></td><td>Connect two VPCs (no transitive peering!)</td><td>🤝 VPC handshake</td></tr>
+              <tr><td><strong>Transit Gateway</strong></td><td>Hub-and-spoke: connect many VPCs + on-prem</td><td>🌐 VPC Hub</td></tr>
+              <tr><td><strong>PrivateLink</strong></td><td>Expose services privately without internet</td><td>🔒 Private tunnel</td></tr>
+              <tr><td><strong>VPC Flow Logs</strong></td><td>Capture IP traffic info → CW Logs or S3</td><td>📋 Network diary</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header trail-orange">
+          <h3>Security Groups vs NACLs</h3>
+          <span class="service-hook">🎯 "Two layers of defence"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Feature</th><th>Security Groups</th><th>NACLs</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Level</strong></td><td>Instance</td><td>Subnet</td></tr>
+              <tr><td><strong>Rules</strong></td><td>Allow only</td><td>Allow + Deny</td></tr>
+              <tr><td><strong>Stateful?</strong></td><td>✅ Stateful</td><td>❌ Stateless</td></tr>
+              <tr><td><strong>Evaluation</strong></td><td>All rules evaluated</td><td>Rules in order (lowest first)</td></tr>
+              <tr><td><strong>Default</strong></td><td>Deny all inbound</td><td>Allow all</td></tr>
+            </tbody>
+          </table>
+          <div class="callout orange"><strong>Stateful</strong> = response traffic auto-allowed. <strong>Stateless</strong> = must explicitly allow both directions.</div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header config-green">
+          <h3>Connectivity Options</h3>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Option</th><th>Use Case</th><th>Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Site-to-Site VPN</strong></td><td>On-prem to AWS over internet (encrypted)</td><td>🔒 Secure internet tunnel</td></tr>
+              <tr><td><strong>Direct Connect</strong></td><td>Dedicated physical connection to AWS</td><td>🛣 Private highway</td></tr>
+              <tr><td><strong>Client VPN</strong></td><td>Individual users to AWS</td><td>👤 Remote worker tunnel</td></tr>
+            </tbody>
+          </table>
+          <div class="callout blue"><strong>Direct Connect</strong> = consistent, fast, private — but <strong>NO encryption by default</strong> (add VPN on top for encryption)</div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header ssm-purple">
+          <h3>Route 53 Routing Policies</h3>
+          <span class="service-hook">🎯 "GPS for internet traffic"</span>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Policy</th><th>Use Case</th><th>Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Simple</strong></td><td>Single resource</td><td>➡️ One answer</td></tr>
+              <tr><td><strong>Weighted</strong></td><td>Traffic % split (A/B testing)</td><td>⚖️ Traffic split</td></tr>
+              <tr><td><strong>Latency</strong></td><td>Route to lowest latency region</td><td>⚡ Fastest wins</td></tr>
+              <tr><td><strong>Failover</strong></td><td>Primary/secondary (needs health checks)</td><td>🔄 Backup plan</td></tr>
+              <tr><td><strong>Geolocation</strong></td><td>Route by user's geographic location</td><td>📍 Where you are</td></tr>
+              <tr><td><strong>Geoproximity</strong></td><td>Route by proximity + adjustable bias</td><td>📐 Distance + bias</td></tr>
+              <tr><td><strong>Multi-value</strong></td><td>Multiple healthy IPs returned</td><td>🎲 Many answers</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header cw-blue">
+          <h3>CloudFront</h3>
+          <span class="service-hook">🎯 "Global speed booster (CDN)"</span>
+        </div>
+        <div class="service-body">
+          <ul>
+            <li>Caches content at <strong>Edge Locations</strong> globally</li>
+            <li><strong>OAC</strong> (Origin Access Control) = restrict S3 access to CloudFront only</li>
+            <li><strong>Signed URLs/Cookies</strong> = restrict content to authorized users</li>
+            <li><strong>Cache Behaviors</strong> = different settings per URL path pattern</li>
+            <li><strong>Invalidations</strong> = force cache clear (costs per path)</li>
+            <li><strong>Lambda@Edge</strong> = run Lambda functions at CloudFront edge locations</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COST TAB ===== -->
+    <section id="tab-cost" class="tab-content">
+      <h2>💰 Domain 6 — Cost & Performance Optimization (12%)</h2>
+
+      <div class="service-section">
+        <div class="service-header cw-blue">
+          <h3>EC2 Pricing Models</h3>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Model</th><th>Savings</th><th>Use Case</th><th>Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>On-Demand</strong></td><td>Baseline</td><td>Short-term, unpredictable</td><td>💳 Pay as you go</td></tr>
+              <tr><td><strong>Reserved (1-3yr)</strong></td><td>Up to 72%</td><td>Steady-state workloads</td><td>📋 Commit & save</td></tr>
+              <tr><td><strong>Savings Plans</strong></td><td>Up to 72%</td><td>Flexible reserved</td><td>🤸 Flexible commit</td></tr>
+              <tr><td><strong>Spot</strong></td><td>Up to 90%</td><td>Fault-tolerant, flexible jobs</td><td>🎰 Bid & risk</td></tr>
+              <tr><td><strong>Dedicated Host</strong></td><td>—</td><td>Compliance, BYOL licensing</td><td>🏠 Your own server</td></tr>
+              <tr><td><strong>Dedicated Instance</strong></td><td>—</td><td>Isolated hardware</td><td>🏝 Isolated instance</td></tr>
+            </tbody>
+          </table>
+          <div class="callout blue"><strong>Spot</strong> = cheapest (up to 90% off) but can be interrupted with <strong>2-min warning</strong></div>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header trail-orange">
+          <h3>AWS Cost Management Tools</h3>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Tool</th><th>Purpose</th><th>Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cost Explorer</strong></td><td>Visualize/analyze past spending</td><td>📊 Spending dashboard</td></tr>
+              <tr><td><strong>AWS Budgets</strong></td><td>Alert when costs/usage exceed threshold</td><td>🚨 Spending alarm</td></tr>
+              <tr><td><strong>Cost & Usage Report</strong></td><td>Most detailed billing data → S3</td><td>📄 Full bill detail</td></tr>
+              <tr><td><strong>Pricing Calculator</strong></td><td>Estimate costs before deploying</td><td>🧮 Shopping calculator</td></tr>
+              <tr><td><strong>Trusted Advisor</strong></td><td>Best practice recs: cost, security, performance, fault tolerance</td><td>🧙 AWS advisor</td></tr>
+              <tr><td><strong>Compute Optimizer</strong></td><td>Right-sizing recommendations for EC2/EBS/Lambda</td><td>🎯 Right-size advisor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="service-section">
+        <div class="service-header config-green">
+          <h3>Performance Optimization Services</h3>
+        </div>
+        <div class="service-body">
+          <table>
+            <thead><tr><th>Service</th><th>Optimizes</th><th>Hook</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ElastiCache (Redis/Memcached)</strong></td><td>Database query caching</td><td>🚀 DB speed booster</td></tr>
+              <tr><td><strong>RDS Read Replicas</strong></td><td>Read-heavy DB workloads</td><td>📖 Read clones</td></tr>
+              <tr><td><strong>CloudFront</strong></td><td>Static/dynamic content delivery</td><td>🌍 Global cache</td></tr>
+              <tr><td><strong>Global Accelerator</strong></td><td>Route to nearest AWS endpoint via AWS network</td><td>🏎 Global fast lane</td></tr>
+              <tr><td><strong>S3 Transfer Acceleration</strong></td><td>Fast S3 uploads via edge locations</td><td>⬆️ Turbo uploads</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ALL SERVICES TAB ===== -->
+    <section id="tab-services" class="tab-content">
+      <h2>🗂 All AWS Services — Quick Reference</h2>
+
+      <div class="services-filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="compute">Compute</button>
+        <button class="filter-btn" data-filter="storage">Storage</button>
+        <button class="filter-btn" data-filter="database">Database</button>
+        <button class="filter-btn" data-filter="networking">Networking</button>
+        <button class="filter-btn" data-filter="messaging">Messaging</button>
+        <button class="filter-btn" data-filter="security">Security</button>
+        <button class="filter-btn" data-filter="monitoring">Monitoring</button>
+      </div>
+
+      <div class="services-cards-grid" id="servicesGrid">
+        <!-- Compute -->
+        <div class="svc-card" data-category="compute"><div class="svc-icon">💻</div><div class="svc-name">EC2</div><div class="svc-desc">Virtual machines in the cloud</div><div class="svc-hook">Your cloud computer</div></div>
+        <div class="svc-card" data-category="compute"><div class="svc-icon">⚡</div><div class="svc-name">Lambda</div><div class="svc-desc">Serverless functions (max 15 min, 10 GB RAM)</div><div class="svc-hook">Code without servers</div></div>
+        <div class="svc-card" data-category="compute"><div class="svc-icon">🐳</div><div class="svc-name">ECS</div><div class="svc-desc">Run Docker containers on AWS</div><div class="svc-hook">Docker manager</div></div>
+        <div class="svc-card" data-category="compute"><div class="svc-icon">☸️</div><div class="svc-name">EKS</div><div class="svc-desc">Managed Kubernetes</div><div class="svc-hook">K8s on AWS</div></div>
+        <div class="svc-card" data-category="compute"><div class="svc-icon">🚢</div><div class="svc-name">Fargate</div><div class="svc-desc">Serverless containers (ECS/EKS)</div><div class="svc-hook">Serverless Docker</div></div>
+        <div class="svc-card" data-category="compute"><div class="svc-icon">📦</div><div class="svc-name">Batch</div><div class="svc-desc">Run batch computing jobs at scale</div><div class="svc-hook">Job scheduler</div></div>
+        <div class="svc-card" data-category="compute"><div class="svc-icon">🌱</div><div class="svc-name">Elastic Beanstalk</div><div class="svc-desc">PaaS — deploy apps without managing infra</div><div class="svc-hook">PaaS for devs</div></div>
+        <div class="svc-card" data-category="compute"><div class="svc-icon">🕯</div><div class="svc-name">Lightsail</div><div class="svc-desc">Simple VPS for beginners</div><div class="svc-hook">AWS for beginners</div></div>
+        <!-- Storage -->
+        <div class="svc-card" data-category="storage"><div class="svc-icon">🪣</div><div class="svc-name">S3</div><div class="svc-desc">Object storage, unlimited scale, 11 9s durability</div><div class="svc-hook">Infinite bucket</div></div>
+        <div class="svc-card" data-category="storage"><div class="svc-icon">💾</div><div class="svc-name">EBS</div><div class="svc-desc">Block storage attached to EC2 (single AZ)</div><div class="svc-hook">EC2's hard drive</div></div>
+        <div class="svc-card" data-category="storage"><div class="svc-icon">🗂</div><div class="svc-name">EFS</div><div class="svc-desc">Shared NFS file system, multi-EC2, multi-AZ</div><div class="svc-hook">Network drive</div></div>
+        <div class="svc-card" data-category="storage"><div class="svc-icon">🪟</div><div class="svc-name">FSx for Windows</div><div class="svc-desc">Managed Windows file system (SMB)</div><div class="svc-hook">Windows share</div></div>
+        <div class="svc-card" data-category="storage"><div class="svc-icon">🖥</div><div class="svc-name">FSx for Lustre</div><div class="svc-desc">HPC file system, integrates with S3</div><div class="svc-hook">Supercomputer storage</div></div>
+        <div class="svc-card" data-category="storage"><div class="svc-icon">🌉</div><div class="svc-name">Storage Gateway</div><div class="svc-desc">Hybrid on-prem to cloud storage bridge</div><div class="svc-hook">Cloud bridge</div></div>
+        <div class="svc-card" data-category="storage"><div class="svc-icon">❄️</div><div class="svc-name">Snow Family</div><div class="svc-desc">Physical data transfer devices (Snowcone/ball/mobile)</div><div class="svc-hook">USB on steroids</div></div>
+        <!-- Database -->
+        <div class="svc-card" data-category="database"><div class="svc-icon">🗄</div><div class="svc-name">RDS</div><div class="svc-desc">Managed relational DB (MySQL, Postgres, Oracle, SQL Server)</div><div class="svc-hook">SQL in the cloud</div></div>
+        <div class="svc-card" data-category="database"><div class="svc-icon">⚡</div><div class="svc-name">Aurora</div><div class="svc-desc">AWS-optimized MySQL/Postgres, 5x faster than RDS</div><div class="svc-hook">Supercharged RDS</div></div>
+        <div class="svc-card" data-category="database"><div class="svc-icon">⚡</div><div class="svc-name">DynamoDB</div><div class="svc-desc">Serverless NoSQL, single-digit ms latency</div><div class="svc-hook">Infinite speed NoSQL</div></div>
+        <div class="svc-card" data-category="database"><div class="svc-icon">🧠</div><div class="svc-name">ElastiCache</div><div class="svc-desc">In-memory caching (Redis / Memcached)</div><div class="svc-hook">RAM cache</div></div>
+        <div class="svc-card" data-category="database"><div class="svc-icon">📊</div><div class="svc-name">Redshift</div><div class="svc-desc">Petabyte-scale data warehouse for analytics</div><div class="svc-hook">Analytics engine</div></div>
+        <div class="svc-card" data-category="database"><div class="svc-icon">📄</div><div class="svc-name">DocumentDB</div><div class="svc-desc">MongoDB-compatible document database</div><div class="svc-hook">MongoDB on AWS</div></div>
+        <div class="svc-card" data-category="database"><div class="svc-icon">🕸</div><div class="svc-name">Neptune</div><div class="svc-desc">Graph database for relationship data</div><div class="svc-hook">Relationship DB</div></div>
+        <div class="svc-card" data-category="database"><div class="svc-icon">📒</div><div class="svc-name">QLDB</div><div class="svc-desc">Immutable ledger database</div><div class="svc-hook">Blockchain-like DB</div></div>
+        <!-- Networking -->
+        <div class="svc-card" data-category="networking"><div class="svc-icon">🌐</div><div class="svc-name">VPC</div><div class="svc-desc">Virtual private network in AWS cloud</div><div class="svc-hook">Your datacenter</div></div>
+        <div class="svc-card" data-category="networking"><div class="svc-icon">🗺</div><div class="svc-name">Route 53</div><div class="svc-desc">DNS service with health checks and routing policies</div><div class="svc-hook">GPS for traffic</div></div>
+        <div class="svc-card" data-category="networking"><div class="svc-icon">🚀</div><div class="svc-name">CloudFront</div><div class="svc-desc">CDN — cache content at edge locations globally</div><div class="svc-hook">Global speed booster</div></div>
+        <div class="svc-card" data-category="networking"><div class="svc-icon">🏎</div><div class="svc-name">Global Accelerator</div><div class="svc-desc">Route traffic via AWS global network for lower latency</div><div class="svc-hook">Global fast lane</div></div>
+        <div class="svc-card" data-category="networking"><div class="svc-icon">🛣</div><div class="svc-name">Direct Connect</div><div class="svc-desc">Dedicated physical link to AWS (no internet)</div><div class="svc-hook">Private highway</div></div>
+        <div class="svc-card" data-category="networking"><div class="svc-icon">🔀</div><div class="svc-name">Transit Gateway</div><div class="svc-desc">Hub connecting many VPCs + on-prem</div><div class="svc-hook">VPC Hub</div></div>
+        <!-- Messaging -->
+        <div class="svc-card" data-category="messaging"><div class="svc-icon">📨</div><div class="svc-name">SQS</div><div class="svc-desc">Message queue, decouple services (max 256 KB, 14 day retention)</div><div class="svc-hook">Waiting room</div></div>
+        <div class="svc-card" data-category="messaging"><div class="svc-icon">📣</div><div class="svc-name">SNS</div><div class="svc-desc">Pub/sub notifications, fan-out to multiple subscribers</div><div class="svc-hook">Megaphone</div></div>
+        <div class="svc-card" data-category="messaging"><div class="svc-icon">⚡</div><div class="svc-name">EventBridge</div><div class="svc-desc">Serverless event bus, react to AWS & SaaS events</div><div class="svc-hook">Event hub</div></div>
+        <div class="svc-card" data-category="messaging"><div class="svc-icon">🎬</div><div class="svc-name">Step Functions</div><div class="svc-desc">Orchestrate workflows visually with state machines</div><div class="svc-hook">Workflow conductor</div></div>
+        <div class="svc-card" data-category="messaging"><div class="svc-icon">📧</div><div class="svc-name">SES</div><div class="svc-desc">Send bulk transactional/marketing emails</div><div class="svc-hook">Email sender</div></div>
+        <div class="svc-card" data-category="messaging"><div class="svc-icon">🌊</div><div class="svc-name">Kinesis Streams</div><div class="svc-desc">Real-time data streaming and processing</div><div class="svc-hook">Real-time pipe</div></div>
+        <div class="svc-card" data-category="messaging"><div class="svc-icon">🔥</div><div class="svc-name">Kinesis Firehose</div><div class="svc-desc">Load streaming data to S3/Redshift/OpenSearch</div><div class="svc-hook">Stream to storage</div></div>
+        <!-- Security -->
+        <div class="svc-card" data-category="security"><div class="svc-icon">👤</div><div class="svc-name">IAM</div><div class="svc-desc">Manage users, roles, policies and permissions</div><div class="svc-hook">The bouncer</div></div>
+        <div class="svc-card" data-category="security"><div class="svc-icon">🗝</div><div class="svc-name">KMS</div><div class="svc-desc">Create/manage encryption keys, envelope encryption</div><div class="svc-hook">The Keymaster</div></div>
+        <div class="svc-card" data-category="security"><div class="svc-icon">🔐</div><div class="svc-name">Secrets Manager</div><div class="svc-desc">Store and auto-rotate secrets/passwords</div><div class="svc-hook">Rotating vault</div></div>
+        <div class="svc-card" data-category="security"><div class="svc-icon">🧱</div><div class="svc-name">WAF</div><div class="svc-desc">Web Application Firewall — block SQL injection, XSS</div><div class="svc-hook">Web firewall</div></div>
+        <div class="svc-card" data-category="security"><div class="svc-icon">🛡</div><div class="svc-name">Shield</div><div class="svc-desc">DDoS protection (Standard free / Advanced paid)</div><div class="svc-hook">DDoS armor</div></div>
+        <div class="svc-card" data-category="security"><div class="svc-icon">🕵️</div><div class="svc-name">GuardDuty</div><div class="svc-desc">ML threat detection using CloudTrail + VPC Flow + DNS</div><div class="svc-hook">AI detective</div></div>
+        <div class="svc-card" data-category="security"><div class="svc-icon">🔬</div><div class="svc-name">Inspector</div><div class="svc-desc">Auto vulnerability scanning: EC2, ECR, Lambda</div><div class="svc-hook">Security scanner</div></div>
+        <div class="svc-card" data-category="security"><div class="svc-icon">👀</div><div class="svc-name">Macie</div><div class="svc-desc">Find PII/sensitive data in S3 using ML</div><div class="svc-hook">S3 Privacy Guard</div></div>
+        <div class="svc-card" data-category="security"><div class="svc-icon">🏢</div><div class="svc-name">Security Hub</div><div class="svc-desc">Central dashboard aggregating all security findings</div><div class="svc-hook">Security HQ</div></div>
+        <!-- Monitoring -->
+        <div class="svc-card" data-category="monitoring"><div class="svc-icon">📊</div><div class="svc-name">CloudWatch</div><div class="svc-desc">Metrics, alarms, logs, dashboards for AWS services</div><div class="svc-hook">The Control Centre</div></div>
+        <div class="svc-card" data-category="monitoring"><div class="svc-icon">📹</div><div class="svc-name">CloudTrail</div><div class="svc-desc">Audit log of all API calls in your account</div><div class="svc-hook">Security camera</div></div>
+        <div class="svc-card" data-category="monitoring"><div class="svc-icon">📋</div><div class="svc-name">AWS Config</div><div class="svc-desc">Track config changes + compliance rules</div><div class="svc-hook">The Inspector</div></div>
+        <div class="svc-card" data-category="monitoring"><div class="svc-icon">🛠</div><div class="svc-name">Systems Manager</div><div class="svc-desc">Ops toolkit: patch, run commands, session, parameters</div><div class="svc-hook">Ops Swiss army knife</div></div>
+        <div class="svc-card" data-category="monitoring"><div class="svc-icon">🧙</div><div class="svc-name">Trusted Advisor</div><div class="svc-desc">Best practice checks: cost, security, performance, FT, limits</div><div class="svc-hook">AWS advisor friend</div></div>
+      </div>
+    </section>
+
+    <!-- ===== SCENARIOS TAB ===== -->
+    <section id="tab-scenarios" class="tab-content">
+      <h2>🎯 Exam Scenario Quick Answers</h2>
+      <p class="sub">Click any scenario card to reveal the answer!</p>
+
+      <div class="scenario-grid" id="scenarioGrid">
+      </div>
+    </section>
+
+    <!-- ===== QUIZ TAB ===== -->
+    <section id="tab-quiz" class="tab-content">
+      <h2>🧠 Quick Fire Quiz</h2>
+      <p class="sub">Test yourself before the exam! Select the best answer for each question.</p>
+
+      <div class="quiz-controls">
+        <button id="startQuiz" class="btn-primary">▶ Start Quiz</button>
+        <button id="resetQuiz" class="btn-secondary hidden">↺ Reset</button>
+        <div id="quizScore" class="quiz-score hidden"></div>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- KEY NUMBERS FLOATING BUTTON + MODAL -->
+  <button id="numbersBtn" class="fab" title="Key Numbers & Limits">🔢</button>
+
+  <div id="numbersModal" class="modal hidden">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h3>🔢 Must-Know Numbers & Limits</h3>
+        <button id="closeModal">✕</button>
+      </div>
+      <table>
+        <thead><tr><th>Item</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>S3 object max size</td><td><strong>5 TB</strong></td></tr>
+          <tr><td>S3 multipart upload recommended</td><td><strong>&gt;100 MB</strong></td></tr>
+          <tr><td>Lambda max timeout</td><td><strong>15 minutes</strong></td></tr>
+          <tr><td>Lambda max memory</td><td><strong>10,240 MB</strong></td></tr>
+          <tr><td>EC2 Auto Scaling default cooldown</td><td><strong>300 seconds</strong></td></tr>
+          <tr><td>RDS automated backup retention</td><td><strong>1–35 days</strong></td></tr>
+          <tr><td>EBS max volume size (gp3)</td><td><strong>16 TB</strong></td></tr>
+          <tr><td>SQS max message size</td><td><strong>256 KB</strong></td></tr>
+          <tr><td>SQS visibility timeout default</td><td><strong>30 seconds</strong></td></tr>
+          <tr><td>SQS max retention</td><td><strong>14 days</strong></td></tr>
+          <tr><td>DynamoDB item max size</td><td><strong>400 KB</strong></td></tr>
+          <tr><td>CloudWatch standard resolution</td><td><strong>1 minute</strong></td></tr>
+          <tr><td>S3 durability</td><td><strong>99.999999999% (11 9s)</strong></td></tr>
+          <tr><td>Max Spot interruption notice</td><td><strong>2 minutes</strong></td></tr>
+          <tr><td>CloudFront max file size</td><td><strong>20 GB</strong></td></tr>
+          <tr><td>EC2 Spread PG max per AZ</td><td><strong>7 instances</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
